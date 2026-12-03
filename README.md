@@ -80,7 +80,7 @@
    - Amati hero section, statistik, katalog produk unggulan, dan showcase ide komunitas.
 
 2. **Uji Coba Kasir Digital (POS):**
-   - Masuk menggunakan akun kasir (`kasir@kasirkreatif.id` / `password123`).
+   - Masuk menggunakan akun kasir (`safiraalsyifa9@gmail.com` / `safira-08`).
    - Masuk ke menu **Kasir Digital (POS)**.
    - Ketik nama produk di kolom pencarian atau klik tab kategori.
    - Klik salah satu produk (misal: *Kotak Tisu Anyaman Bambu*). Produk otomatis masuk ke keranjang di sebelah kanan.
@@ -91,7 +91,7 @@
    - Halaman struk pembayaran bergaya thermal akan terbuka lengkap dengan tombol **Cetak Struk**.
 
 3. **Uji Coba Pemantauan Stok & Restock:**
-   - Masuk menggunakan akun admin (`safiraalsyifa@gmail.com` / `safira-08`).
+   - Masuk menggunakan akun admin (`nufus7568@gmail.com` / `nufus-00`).
    - Buka menu **Manajemen Stok**.
    - Amati produk yang stoknya di bawah batas minimal (memiliki tanda kuning/merah).
    - Klik tombol **Sesuaikan / Restock** pada salah satu produk.
