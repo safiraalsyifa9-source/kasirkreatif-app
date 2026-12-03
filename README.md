@@ -4,33 +4,7 @@
 
 **KASIRKREATIF** adalah platform digital berbasis web yang menggabungkan ekosistem komunitas wirausaha kreatif dengan sistem kasir digital modern (*Point of Sale* / POS) untuk membantu pelaku UMKM mengelola katalog produk, transaksi penjualan, stok barang otomatis, laporan keuangan, dan kolaborasi bisnis.
 
----
-
-## 1. Teknologi yang Digunakan
-- **Framework:** Laravel 12 / Modern Architecture
-- **Bahasa Pemrograman:** PHP 8.2+
-- **Database:** MySQL (MariaDB XAMPP)
-- **Database Management:** phpMyAdmin
-- **Frontend:** HTML5, CSS3, JavaScript (Vanilla ES6), Bootstrap 5.3, Bootstrap Icons
-- **Template Engine:** Laravel Blade
-- **Server Lokal:** XAMPP (Apache & MySQL) / PHP Built-in Server
-- **Code Editor:** Visual Studio Code
-
----
-
-## 2. Struktur Hak Akses (3 Role Pengguna)
-
-| Peran (Role) | Akses Fitur Utama | Contoh Akun (Seeder) | Password |
-|---|---|---|---|
-| **Admin** | Kelola seluruh pengguna, kategori, seluruh produk UMKM, seluruh transaksi kasir, laporan penjualan global, dan komunitas kreatif. | `admin@kasirkreatif.id` | `password123` |
-| **Kasir** | Akses kasir digital (POS), scan/pilih produk, hitung subtotal & kembalian, simpan transaksi ke MySQL, cetak struk pembayaran thermal, dan riwayat transaksi kasir. | `kasir@kasirkreatif.id` | `password123` |
-| **Pemilik UMKM** | Kelola profil UMKM, tambah/edit produk miliknya, upload foto produk, pantau stok & restock, pantau penjualan produk miliknya, dan berpartisipasi di forum komunitas. | `budi@kriyabambu.id` | `password123` |
-
-> *Catatan:* Semua akun contoh awal sudah disiapkan melalui Database Seeder, Anda dapat langsung masuk tanpa perlu mendaftar dari awal.
-
----
-
-## 3. Fitur Utama Aplikasi
+## 1. Fitur Utama Aplikasi
 
 ### A. Autentikasi & Otorisasi
 - Registrasi akun baru dengan pilihan peran (*Pemilik UMKM* atau *Kasir*).
@@ -96,91 +70,10 @@
   - Pembuatan postingan ide baru dilengkapi upload gambar pendukung.
   - Fitur apresiasi (*Like*) postingan karya.
 
----
-
-## 4. Struktur Database MySQL (`kasirkreatif`)
-
-Aplikasi ini menggunakan 10 tabel yang saling terhubung dengan *foreign key* dan *indexing*:
-
-```mermaid
-erDiagram
-    users ||--o{ umkms : "memiliki"
-    users ||--o{ transactions : "melayani (kasir)"
-    users ||--o{ stock_histories : "mencatat"
-    users ||--o{ community_posts : "membuat"
-    umkms ||--o{ products : "memproduksi"
-    categories ||--o{ products : "mengelompokkan"
-    customers ||--o{ transactions : "melakukan"
-    transactions ||--|{ transaction_details : "memuat"
-    products ||--|{ transaction_details : "dijual di"
-    products ||--o{ stock_histories : "riwayat stok"
-    communities ||--o{ community_posts : "menampung"
-```
-
-1. **`users`**: Data pengguna (id, name, email, password, role, phone, avatar, umkm_id, timestamps).
-2. **`umkms`**: Data profil UMKM (id, user_id, name, owner_name, phone, address, description, logo, timestamps).
-3. **`categories`**: Kategori produk kreatif (id, name, slug, description, timestamps).
-4. **`products`**: Data produk (id, umkm_id, category_id, name, code, purchase_price, selling_price, stock, min_stock, description, image, timestamps).
-5. **`customers`**: Data pelanggan (id, name, phone, email, address, timestamps).
-6. **`transactions`**: Transaksi kasir (id, invoice_number, user_id, customer_id, total_amount, paid_amount, change_amount, payment_method, status, notes, timestamps).
-7. **`transaction_details`**: Rincian item per transaksi (id, transaction_id, product_id, price, quantity, subtotal, timestamps).
-8. **`stock_histories`**: Audit log perubahan stok (id, product_id, user_id, type, quantity, stock_before, stock_after, notes, timestamps).
-9. **`communities`**: Informasi komunitas kreatif (id, name, description, banner_image, leader_name, contact_email, contact_phone, timestamps).
-10. **`community_posts`**: Postingan forum ide dan kolaborasi (id, community_id, user_id, title, content, category, image, likes_count, timestamps).
 
 ---
 
-## 5. Panduan Instalasi & Menjalankan Aplikasi di XAMPP
-
-### Langkah 1: Buka XAMPP Control Panel
-1. Buka aplikasi **XAMPP Control Panel** di komputer Windows Anda.
-2. Klik tombol **Start** pada modul **Apache**.
-3. Klik tombol **Start** pada modul **MySQL**.
-4. Pastikan kedua modul berwarna hijau (*Running*).
-
----
-
-### Langkah 2: Buat Database di phpMyAdmin
-Ada dua cara mudah:
-
-#### Opsi A: Menggunakan Menu phpMyAdmin (Web)
-1. Buka browser dan buka alamat: `http://localhost/phpmyadmin`
-2. Klik menu **Database** (atau **Basis Data**) di bagian atas.
-3. Masukkan nama database: `kasirkreatif`
-4. Pilih collation: `utf8mb4_unicode_ci` lalu klik tombol **Create** (Buat).
-5. Klik tab **Import**, pilih file: `database/kasirkreatif.sql` yang ada di dalam proyek ini, lalu klik tombol **Import** (Kirim) di bagian bawah. Semua tabel dan data awal akan terisi otomatis!
-
-#### Opsi B: Menggunakan Perintah Artisan Laravel
-Setelah membuat database kosong bernama `kasirkreatif` di phpMyAdmin, buka terminal PowerShell dan jalankan:
-```powershell
-cd C:\Users\ASUS\.gemini\antigravity\scratch\kasirkreatif
-C:\xampp\php\php.exe artisan migrate:fresh --seed
-```
-*(Atau cukup klik ganda file `MIGRATE_DATABASE.bat` di dalam folder proyek!)*
-
----
-
-### Langkah 3: Jalankan Aplikasi Website
-Anda dapat menjalankan website dengan salah satu cara berikut:
-
-#### Cara 1: Menggunakan Artisan Server (Sangat Direkomendasikan)
-Cukup klik ganda file **`JALANKAN_SERVER.bat`** di dalam folder proyek, atau jalankan perintah di PowerShell:
-```powershell
-cd C:\Users\ASUS\.gemini\antigravity\scratch\kasirkreatif
-C:\xampp\php\php.exe artisan serve
-```
-Kemudian buka browser Anda di:
-👉 **`http://127.0.0.1:8000`**
-
-#### Cara 2: Menempatkan ke Folder `htdocs` XAMPP
-Jika Anda ingin membukanya melalui web server Apache bawaan XAMPP di `http://localhost/kasirkreatif/public`:
-1. Salin seluruh isi folder `C:\Users\ASUS\.gemini\antigravity\scratch\kasirkreatif` ke dalam folder `C:\xampp\htdocs\kasirkreatif`.
-2. Buka browser di:
-👉 **`http://localhost/kasirkreatif/public`**
-
----
-
-## 6. Panduan Pengujian Fitur
+## 2. Panduan Pengujian Fitur
 
 1. **Uji Coba Halaman Depan (Landing Page):**
    - Buka `http://127.0.0.1:8000`
@@ -198,7 +91,7 @@ Jika Anda ingin membukanya melalui web server Apache bawaan XAMPP di `http://loc
    - Halaman struk pembayaran bergaya thermal akan terbuka lengkap dengan tombol **Cetak Struk**.
 
 3. **Uji Coba Pemantauan Stok & Restock:**
-   - Masuk menggunakan akun admin (`admin@kasirkreatif.id` / `password123`).
+   - Masuk menggunakan akun admin (`safiraalsyifa@gmail.com` / `safira-08`).
    - Buka menu **Manajemen Stok**.
    - Amati produk yang stoknya di bawah batas minimal (memiliki tanda kuning/merah).
    - Klik tombol **Sesuaikan / Restock** pada salah satu produk.
@@ -219,6 +112,6 @@ Jika Anda ingin membukanya melalui web server Apache bawaan XAMPP di `http://loc
 =======
 # kasirkreatif-app
 Platform Komunitas Kreatif dan Kasir Digital UMKM
->>>>>>> 4e5e86512c52bad0a47ae75a2752a5e52cf0f062
+
 
 
